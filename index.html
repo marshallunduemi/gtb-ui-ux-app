@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banking App</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        :root {
+            --primary-orange: #ff5722;
+            --orange-dark: #f4511e;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            padding-bottom: 80px;
+        }
+
+        .status-bar {
+            background: white;
+            padding: 10px 20px;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #8b6f47;
+        }
+
+        .notification-icon {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+
+        .balance-card {
+            background: linear-gradient(135deg, var(--primary-orange) 0%, var(--orange-dark) 100%);
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(255, 87, 34, 0.3);
+        }
+
+        .savings-label {
+            background: white;
+            color: var(--primary-orange);
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .balance-amount {
+            font-size: 32px;
+            font-weight: 700;
+            color: white;
+        }
+
+        .balance-subtitle {
+            font-size: 12px;
+            color: white;
+            opacity: 0.9;
+        }
+
+        .card-btn {
+            background: white;
+            color: var(--primary-orange);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .card-btn:hover {
+            background: #f5f5f5;
+            color: var(--primary-orange);
+        }
+
+        .promo-banner {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .promo-icon {
+            width: 40px;
+            height: 40px;
+            background: #e3f2fd;
+            border-radius: 8px;
+            font-size: 20px;
+        }
+
+        .promo-text {
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .see-more {
+            color: var(--primary-orange);
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+        }
+
+        .action-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            font-size: 22px;
+        }
+
+        .action-icon.airtime { background: #fcfbfb; }
+        .action-icon.data { background: #fcfbfb; }
+        .action-icon.betting { background: #fcfbfb; }
+        .action-icon.electricity { background: #fcfbfb; }
+
+        .action-label {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .transaction-item {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+        }
+
+        .transaction-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 20px;
+        }
+
+        .transaction-icon.yellow { background: #fff9c4; }
+        .transaction-icon.red { background: #ffebee; }
+        .transaction-icon.teal { background: #e0f2f1; }
+
+        .transaction-name {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .transaction-time {
+            font-size: 11px;
+            color: #999;
+        }
+
+        .transaction-amount {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .transaction-amount.negative { color: #333; }
+        .transaction-amount.positive { color: #4caf50; }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 1px solid #eee;
+            z-index: 1000;
+        }
+
+        .nav-item {
+            color: #999;
+            text-decoration: none;
+            font-size: 11px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-item:hover {
+            color: var(--primary-orange);
+        }
+
+        .nav-item.active {
+            color: var(--primary-orange);
+        }
+
+        .nav-icon {
+            font-size: 22px;
+        }
+
+        button {
+            transition: all 0.2s ease;
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body>
+    <!-- Status Bar -->
+    <!-- <div class="status-bar d-flex justify-content-between align-items-center">
+        <div class="fw-semibold">9:41</div>
+        <div class="d-flex gap-2">
+            <i class="bi bi-reception-4"></i>
+            <i class="bi bi-wifi"></i>
+            <i class="bi bi-battery-full"></i>
+        </div>
+    </div> -->
+
+    <!-- Header -->
+    <div class="bg-white p-3 d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center gap-2">
+            <div class="avatar"></div>
+            <div class="text-muted fw-bold" style="font-size: 14px;">Good morning, Ginny</div>
+        </div>
+        <div class="notification-icon d-flex align-items-center justify-content-center">
+            <i class="bi bi-bell"></i>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container-fluid px-3 py-4">
+        <!-- Balance Card -->
+        <div class="balance-card p-4">
+            <div class="savings-label mb-3">Savings</div>
+            <div class="balance-amount">₦12,000.00</div>
+            <div class="balance-subtitle mb-3">Book Balance: ₦12,000.00</div>
+            <div class="d-flex gap-2">
+                <button class="btn card-btn rounded-2 d-flex align-items-center gap-2 px-3 py-2">
+                    <i class="bi bi-plus-circle-fill"></i> Fund account
+                </button>
+                <button class="btn card-btn rounded-2 d-flex align-items-center gap-2 px-3 py-2">
+                    <i class="bi bi-send-fill"></i> Make a transfer
+                </button>
+            </div>
+        </div>
+
+        <!-- Promo Banner -->
+        <div class="promo-banner p-3 mt-3 d-flex align-items-center gap-3">
+            <div class="promo-icon d-flex align-items-center justify-content-center flex-shrink-0">
+                <i class="bi bi-gift"></i>
+            </div>
+            <div class="promo-text flex-grow-1">
+                Make your money work for you. Earn more by opening a GTM account in our mobile app
+            </div>
+            <button class="btn-close" aria-label="Close"></button>
+        </div>
+
+        <!-- Quick Actions Section -->
+        <div class="d-flex justify-content-between align-items-center mt-4 mb-3">
+            <div class="section-title">Quick actions</div>
+            <a href="#" class="see-more">Edit</a>
+        </div>
+
+        <div class="row g-3 mb-4">
+            <div class="col-3">
+                <button class="action-btn w-100 d-flex flex-column align-items-center gap-2">
+                    <div class="action-icon airtime shadow-sm d-flex align-items-center justify-content-center">
+                        <i class="bi bi-telephone-plus-fill text-danger"></i>
+                    </div>
+                    <div class="action-label fw-bold">Airtime</div>
+                </button>
+            </div>
+            <div class="col-3">
+                <button class="action-btn w-100 d-flex flex-column align-items-center gap-2">
+                    <div class="action-icon data d-flex align-items-center justify-content-center">
+                        <i class="bi bi-wifi text-danger"></i>
+                    </div>
+                    <div class="action-label fw-bold">Data</div>
+                </button>
+            </div>
+            <div class="col-3">
+                <button class="action-btn w-100 d-flex flex-column align-items-center gap-2">
+                    <div class="action-icon betting d-flex align-items-center justify-content-center">
+                        <i class="bi bi-dice-5 text-danger"></i>
+                    </div>
+                    <div class="action-label fw-bold">Betting</div>
+                </button>
+            </div>
+            <div class="col-3">
+                <button class="action-btn w-100 d-flex flex-column align-items-center gap-2">
+                    <div class="action-icon electricity d-flex align-items-center justify-content-center">
+                        <i class="bi bi-lightbulb-fill text-danger"></i>
+                    </div>
+                    <div class="action-label fw-bold">Electricity</div>
+                </button>
+            </div>
+        </div>
+
+        <!-- Recent Transactions Section -->
+        <div class="d-flex justify-content-between align-items-center mt-4 mb-3">
+            <div class="section-title">Recent transactions</div>
+            <a href="#" class="see-more">See more</a>
+        </div>
+
+        <div class="d-flex flex-column gap-2">
+            <!-- Transaction 1 -->
+            <div class="transaction-item p-3 d-flex align-items-center gap-3">
+                <div class="transaction-icon yellow d-flex align-items-center justify-content-center flex-shrink-0">
+                    <i class="bi bi-telephone"></i>
+                </div>
+                <div class="flex-grow-1">
+                    <div class="transaction-name">Airtime</div>
+                    <div class="transaction-time">26 Jan 2025 • 9:20am</div>
+                </div>
+                <div class="transaction-amount negative">-₦1,000.50</div>
+            </div>
+
+            <!-- Transaction 2 -->
+            <div class="transaction-item p-3 d-flex align-items-center gap-3">
+                <div class="transaction-icon red d-flex align-items-center justify-content-center flex-shrink-0">
+                    <i class="bi bi-person"></i>
+                </div>
+                <div class="flex-grow-1">
+                    <div class="transaction-name">Oku Peter</div>
+                    <div class="transaction-time">25 Jan 2025 • 9:16 30am</div>
+                </div>
+                <div class="transaction-amount positive">+₦7,250.00</div>
+            </div>
+
+            <!-- Transaction 3 -->
+            <div class="transaction-item p-3 d-flex align-items-center gap-3">
+                <div class="transaction-icon teal d-flex align-items-center justify-content-center flex-shrink-0">
+                    <i class="bi bi-emoji-smile"></i>
+                </div>
+                <div class="flex-grow-1">
+                    <div class="transaction-name">Joy Likely</div>
+                    <div class="transaction-time">23 Jan 2025 • 6:48 30am</div>
+                </div>
+                <div class="transaction-amount negative">-₦1,000.00</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav py-3">
+        <div class="d-flex justify-content-around">
+            <a href="#" class="nav-item active d-flex flex-column align-items-center gap-1">
+                <i class="bi bi-house-door-fill nav-icon"></i>
+               <div class="fw-bold">Home</div>
+            </a>
+            <a href="#" class="nav-item d-flex flex-column align-items-center gap-1">
+                <i class="bi bi-database-fill-check nav-icon"></i>
+               <div class="fw-bold">Saving</div>
+            </a>
+            <a href="#" class="nav-item d-flex flex-column align-items-center gap-1">
+                <i class="bi bi-wallet2 nav-icon"></i>
+                <div class="fw-bold">Payments</div>
+            </a>
+            <a href="#" class="nav-item d-flex flex-column align-items-center gap-1">
+                <i class="bi bi-person nav-icon"></i>
+                <div class="fw-bold">Account</div>
+            </a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Close promo banner
+        document.querySelector('.btn-close').addEventListener('click', function() {
+            this.closest('.promo-banner').style.display = 'none';
+        });
+
+        // Add click handlers for buttons
+        document.querySelectorAll('.card-btn, .action-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 100);
+            });
+        });
+    </script>
+</body>
+</html>
